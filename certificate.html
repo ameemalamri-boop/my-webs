@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LevelUp Reads — Certificate</title>
+<style>
+:root{--pink:#FF77B4;--blue:#4A90E2;--card:#fff;--maxW:980px}
+body{margin:0;font-family:Inter, Arial, sans-serif;background:linear-gradient(180deg,#f7fbff,#fff9ff);display:flex;justify-content:center;padding:28px 16px;min-height:100vh}
+.app{width:100%;max-width:var(--maxW)}
+.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.certificate{padding:22px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--blue));color:#fff;text-align:center}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.small{color:#fff;opacity:0.9}
+
+/* falling books */
+.falling-book{position:fixed;top:-40px;font-size:20px;animation:fall linear infinite;z-index:-1;opacity:0.9;pointer-events:none}
+@keyframes fall{from{transform:translateY(-100px)}to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="card">
+<div class="certificate">
+<h1>Achievement Certificate</h1>
+<h2 id="certName">Student: -</h2>
+<p id="certMsg">Congratulations on completing LevelUp Reads!</p>
+<p class="small">Issued on: <span id="certDate"></span></p>
+</div>
+
+<div class="row">
+<button id="downloadBtn" class="btn btn-primary">Download Certificate (PNG)</button>
+<button id="homeBtn" class="btn">Home</button>
+</div>
+</div>
+</div>
+
+<audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-modern-click-box-check-1120.mp3" preload="auto"></audio>
+
+<script>
+/* click sound + falling books */
+document.addEventListener('click',(e)=>{ if(e.target.tagName==='BUTTON'||e.target.closest('button')){ const s=document.getElementById('clickSound'); if(s){ s.currentTime=0; s.play().catch(()=>{}); } }});
+const bookEmojis=['📕','📙','📘','📗','📚']; function createFallingBook(){ const d=document.createElement('div'); d.className='falling-book'; d.textContent=bookEmojis[Math.floor(Math.random()*bookEmojis.length)]; d.style.left=Math.random()*100+'vw'; d.style.animationDuration=(4+Math.random()*5)+'s'; d.style.fontSize=(12+Math.random()*18)+'px'; document.body.appendChild(d); setTimeout(()=>d.remove(),11000);} setInterval(createFallingBook,450);
+
+/* set certificate info from lastStudent */
+const last = JSON.parse(localStorage.getItem('lastStudent')||'null');
+document.getElementById('certDate').textContent = new Date().toLocaleDateString();
+if(last && last.name){ document.getElementById('certName').textContent = `Student: ${last.name}`; document.getElementById('certMsg').textContent = `Congratulations ${last.name} for playing LevelUp Reads — Points: ${last.points||0}`; }
+else { document.getElementById('certName').textContent = 'Student: -'; document.getElementById('certMsg').textContent = 'No student found.'; }
+
+/* download as PNG */
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+const last = JSON.parse(localStorage.getItem('lastStudent')||'null');
+const canvas = document.createElement('canvas'); canvas.width=1200; canvas.height=800;
+const ctx = canvas.getContext('2d');
+// gradient background
+const g = ctx.createLinearGradient(0,0,1200,800); g.addColorStop(0,'#FF77B4'); g.addColorStop(1,'#4A90E2');
+ctx.fillStyle = g; ctx.fillRect(0,0,1200,800);
+ctx.fillStyle = '#fff'; ctx.textAlign='center';
+ctx.font = '48px Arial'; ctx.fillText('Achievement Certificate',600,140);
+ctx.font = '32px Arial'; ctx.fillText(`Awarded to: ${last? last.name : 'Student'}`,600,320);
+ctx.font = '26px Arial'; ctx.fillText(`Points: ${last? (last.points||0) : 0}`,600,380);
+ctx.font = '22px Arial'; ctx.fillText(`Date: ${new Date().toLocaleDateString()}`,600,520);
+const link = document.createElement('a'); link.download = `certificate_${(last? last.name : 'student')}.png`; link.href = canvas.toDataURL('image/png'); link.click();
+});
+
+document.getElementById('homeBtn').addEventListener('click', ()=> window.location.href = 'index.html');
+</script>
+</body>
+</html>
+
+
+

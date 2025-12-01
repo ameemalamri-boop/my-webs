@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LevelUp Reads — Teacher</title>
+
+    <style>
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--pink), var(--blue));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--pink), var(--blue));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      :root {
+        --blue: #4a90e2;
+        --muted: #666;
+        --card: #fff;
+        --maxW: 980px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        background: linear-gradient(180deg, #f7fbff, #fff9ff);
+        display: flex;
+        justify-content: center;
+        padding: 28px 16px;
+        min-height: 100vh;
+      }
+
+      .app {
+        width: 100%;
+        max-width: var(--maxW);
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--card);
+        padding: 12px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        margin-bottom: 18px;
+      }
+
+      .title {
+        font-size: 20px;
+        color: var(--blue);
+        font-weight: 800;
+      }
+      .subtitle{font-size:13px;color:var(--muted)}
+.subtitle{font-size:13px;color:var(--muted)}
+.subtitle{font-size:13px;color:var(--muted)}
+
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      .table th,
+      .table td {
+        padding: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        text-align: center;
+      }
+
+      .table th {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+
+      .small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* falling books */
+      .falling-book {
+        position: fixed;
+        top: -40px;
+        font-size: 20px;
+        animation: fall linear infinite;
+        z-index: -1;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-100px);
+        }
+        to {
+          transform: translateY(110vh);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <div class="header">
+        <div class="logo">
+          <img src="image/logoo.PNG" alt="Logo" />
+        </div>
+        <div class="logo">
+          <img src="image/PHOTO-2025-09-30-20-40-28.jpg" alt="Logo" />
+        </div>
+        <div>
+          <div class="title">LevelUp Reads — Teacher Dashboard</div>
+          <div class="subtitle">Children Reading Assessment Platform</div>
+<div class="subtitle">إعداد وتنفيذ :أأصيلة العمري  </div>
+<div class="subtitle">مديرة المدرسة :منيرة الرحبية </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="table" id="teacherTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Level</th>
+              <th>Story</th>
+              <th>Points</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="teacherBody"></tbody>
+        </table>
+
+        <div class="row">
+          <button id="exportBtn" class="btn">Export CSV</button>
+          <button id="homeBtn" class="btn">Home</button>
+          <button id="clearBtn" class="btn">Clear All Students</button>
+        </div>
+      </div>
+    </div>
+
+    <audio id="clickSound" src="sound/switch-button.mp3" preload="auto"></audio>
+
+    <script>
+      /* click sound */
+      document.addEventListener("click", (e) => {
+        if (e.target.tagName === "BUTTON" || e.target.closest("button")) {
+          const s = document.getElementById("clickSound");
+          if (s) {
+            s.currentTime = 0;
+            s.play().catch(() => {});
+          }
+        }
+      });
+
+      /* falling books */
+      const bookEmojis = ["📕", "📙", "📘", "📗", "📚"];
+      function createFallingBook() {
+        const d = document.createElement("div");
+        d.className = "falling-book";
+        d.textContent =
+          bookEmojis[Math.floor(Math.random() * bookEmojis.length)];
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.animationDuration = 4 + Math.random() * 5 + "s";
+        d.style.fontSize = 12 + Math.random() * 18 + "px";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 11000);
+      }
+      setInterval(createFallingBook, 450);
+
+      /* load students */
+      function loadStudents() {
+        return JSON.parse(localStorage.getItem("students") || "[]");
+      }
+
+      /* render table WITH STATUS (❌ ⏳ ✔️) */
+      function renderTable() {
+        const arr = loadStudents();
+        const tbody = document.getElementById("teacherBody");
+
+        if (arr.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6">No students yet</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = arr
+          .map((s) => {
+            let status = "";
+
+            if (s.level === 1 && s.story === 1 && (s.points || 0) === 0) {
+              status = "❌ لم يبدأ";
+            } else if (s.level === 4 && s.story === 3) {
+              status = "✔️ مكتمل";
+            } else {
+              status = "⏳ قيد الإنجاز";
+            }
+
+            return `
+<tr>
+<td>${s.name}</td>
+<td>${s.class || "-"}</td>
+<td>${s.level}</td>
+<td>${s.story}</td>
+<td>${s.points || 0}</td>
+<td>${status}</td>
+</tr>
+`;
+          })
+          .join("");
+      }
+
+      renderTable();
+
+      /* export CSV */
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const arr = loadStudents();
+        if (arr.length === 0) {
+          alert("No students to export");
+          return;
+        }
+
+        const header = ["Name", "Class", "Level", "Story", "Points"];
+        const csv = [header.join(",")]
+          .concat(
+            arr.map((s) =>
+              [s.name, s.class, s.level, s.story, s.points || 0].join(",")
+            )
+          )
+          .join("\n");
+
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `students_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      /* buttons */
+      document.getElementById("homeBtn").addEventListener("click", () => {
+        window.location.href = "index.html";
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        if (confirm("Clear all student data?")) {
+          localStorage.removeItem("students");
+          localStorage.removeItem("lastStudent");
+          renderTable();
+          alert("Cleared");
+        }
+      });
+    </script>
+  </body>
+</html>

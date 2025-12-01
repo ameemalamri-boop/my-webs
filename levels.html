@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LevelUp Reads — Levels</title>
+<style>
+    .logo{
+width:64px;
+height:64px;
+border-radius:12px;
+background:linear-gradient(135deg,var(--pink),var(--blue));
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+.logo img{
+width: 100%;
+height: 100%;
+object-fit: cover; 
+}
+.logo{
+width:64px;
+height:64px;
+border-radius:12px;
+background:linear-gradient(135deg,var(--pink),var(--blue));
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+.logo img{
+width: 100%;
+height: 100%;
+object-fit: cover; 
+}
+:root{--blue:#4A90E2;--pink:#FF77B4;--muted:#666;--card:#ffffffcc;--maxW:980px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, Arial, sans-serif;background:linear-gradient(180deg,#f7fbff,#fff9ff);display:flex;justify-content:center;padding:28px 16px;min-height:100vh}
+.app{width:100%;max-width:var(--maxW)}
+.header{display:flex;align-items:center;gap:12px;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.08);margin-bottom:18px}
+.logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.title{font-size:20px;color:var(--blue);font-weight:800}
+.subtitle{font-size:13px;color:var(--muted)}
+.subtitle{font-size:13px;color:var(--muted)}
+.subtitle{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,0.08);margin-bottom:14px}
+.levels-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.level-btn{min-width:170px;flex:1 1 200px;padding:14px;border-radius:14px;color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+.open{background:linear-gradient(180deg,var(--blue),#2e79c8)}
+.locked{background:#d1d1d1;color:#777;cursor:not-allowed;box-shadow:none}
+.small{color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px}
+
+/* falling books */
+.falling-book{position:fixed;top:-40px;font-size:20px;animation:fall linear infinite;z-index:-1;opacity:0.9;pointer-events:none}
+@keyframes fall{from{transform:translateY(-100px)}to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">
+<div class="logo">
+<img src="image/logoo.PNG" alt="Logo">
+</div>
+<div class="logo">
+<img src="image/PHOTO-2025-09-30-20-40-28.jpg" alt="Logo">
+</div>
+<div>
+    
+<div class="title">LevelUp Reads</div>
+<div class="small">Children Reading Assessment Platform</div>
+<div class="subtitle">إعداد وتنفيذ :أ.أصيلة العمري  </div>
+<div class="subtitle">مديرة المدرسة :منيرة الرحبية </div>
+</div>
+<div style="margin-left:auto;text-align:right;font-weight:700">Points: <span id="points">0</span></div>
+</div>
+
+<div class="card">
+<h2>Levels</h2>
+<p class="small">You must complete previous level to unlock the next.</p>
+<div id="levelsGrid" class="levels-grid"></div>
+
+<div class="row" style="margin-top:16px">
+<button class="btn" onclick="goHome()">Home</button>
+<button class="btn" onclick="goCertificate()">Certificate</button>
+</div>
+</div>
+</div>
+
+<audio id="clickSound" src="sound/switch-button.mp3" preload="auto"></audio>
+
+<script>
+/* clicking sound */
+document.addEventListener('click', (e)=>{
+if(e.target.tagName==='BUTTON'||e.target.closest('button')){
+const s = document.getElementById('clickSound'); if(s){ s.currentTime=0; s.play().catch(()=>{}); }
+}
+});
+
+/* falling books */
+const bookEmojis=['📕','📙','📘','📗','📚'];
+function createFallingBook(){ const d=document.createElement('div'); d.className='falling-book'; d.textContent=bookEmojis[Math.floor(Math.random()*bookEmojis.length)]; d.style.left=Math.random()*100+'vw'; d.style.animationDuration=(4+Math.random()*5)+'s'; d.style.fontSize=(12+Math.random()*18)+'px'; document.body.appendChild(d); setTimeout(()=>d.remove(),11000); }
+setInterval(createFallingBook,450);
+// ================= STORIES (ALL LEVELS) =================
+const STORIES = [
+/* ---------------------- LEVEL 1 ---------------------- */
+[
+{
+title: "The Foolish Donkey",
+text: `A man carried salt on his donkey every day. One day, the donkey dropped the salt in water...`,
+question: "What was the donkey carrying at first?",
+img:"https://picsum.photos/id/1025/800/400"
+},
+{
+title: "The Four Smart Students",
+text: `Four students went to the park at night...`,
+question: "Where did the students go at night?",
+img:"https://picsum.photos/id/1067/800/400"
+},
+{
+title: "The Close Friend",
+text: `Two friends walked in the desert...`,
+question: "Where did the friend write the good memory?",
+img:"https://picsum.photos/id/1043/800/400"
+}
+],
+
+/* ---------------------- LEVEL 2 ---------------------- */
+[
+{
+title: "The Lost Cat",
+text: `Tom had a small fluffy cat named Max...`,
+question: "Where did Tom find his cat?",
+img:"https://picsum.photos/id/219/800/400"
+},
+{
+title: "A Kind Friend",
+text: `Lucy saw a boy crying because he lost his toy car...`,
+question: "What color was the toy car?",
+img:"https://picsum.photos/id/1074/800/400"
+},
+{
+title: "The Little Bird",
+text: `Emma found a small bird that could not fly...`,
+question: "What did Emma make for the bird?",
+img:"https://picsum.photos/id/1024/800/400"
+}
+],
+
+/* ---------------------- LEVEL 3 ---------------------- */
+[
+{
+title: "The Secret Garden",
+text: `Anna found a hidden door in her grandmother's garden...`,
+question: "Who owned the garden?",
+img:"https://picsum.photos/id/103/800/400"
+},
+{
+title: "The Brave Little Dog",
+text: `Leo saved the neighbor's cat during a storm...`,
+question: "Who did Leo save?",
+img:"https://picsum.photos/id/237/800/400"
+},
+{
+title: "The Forgotten Book",
+text: `Oliver found a mysterious book in the library...`,
+question: "Where did Oliver find the mysterious book?",
+img:"https://picsum.photos/id/180/800/400"
+}
+],
+
+/* ---------------------- LEVEL 4 ---------------------- */
+[
+{
+title: "The Forgotten Village",
+text: `Emma discovered ancient paintings behind a waterfall...`,
+question: "Where did Emma find the ancient paintings?",
+img:"https://picsum.photos/id/328/800/400"
+},
+{
+title: "The Inventor’s Workshop",
+text: `Oliver found a flying machine prototype...`,
+question: "What kind of machine did Oliver discover?",
+img:"https://picsum.photos/id/401/800/400"
+},
+{
+title: "The Lighthouse Keeper",
+text: `Michael guided a lost fishing boat using the lighthouse...`,
+question: "What did Michael use to guide the boat?",
+img:"https://picsum.photos/id/500/800/400"
+}
+]
+];
+const TOTAL_LEVELS = STORIES.length;
+const S_PER_LEVEL = STORIES[0].length;
+
+/* load last student */
+let currentStudent = JSON.parse(localStorage.getItem('lastStudent') || 'null') || {name:'',class:'-',level:1,story:1,points:0,unlockedLevel:1};
+
+document.getElementById('points').textContent = currentStudent.points || 0;
+
+function renderLevels(){
+const grid = document.getElementById('levelsGrid'); grid.innerHTML='';
+for(let i=1;i<=TOTAL_LEVELS;i++){
+const unlocked = i <= (currentStudent.unlockedLevel||1);
+const div = document.createElement('div');
+div.className = 'level-btn ' + (unlocked ? 'open' : 'locked');
+div.innerHTML = `<div style="font-size:18px;font-weight:800">Level ${i}</div><div class="small">${S_PER_LEVEL} stories</div>`;
+if(unlocked){
+div.style.cursor='pointer';
+div.onclick = ()=> openStory(i,1);
+} else {
+div.onclick = ()=> alert('Complete previous levels to unlock this level.');
+}
+grid.appendChild(div);
+}
+}
+renderLevels();
+
+function openStory(level, story){
+// save currentStudent state
+currentStudent.level = level; currentStudent.story = story;
+localStorage.setItem('lastStudent', JSON.stringify(currentStudent));
+window.location.href = `story.html?level=${level}&story=${story}`;
+}
+
+function goHome(){ window.location.href = 'index.html' }
+function goCertificate(){ window.location.href = 'certificate.html' }
+</script>
+</body>
+</html>
+
+
+
+
+

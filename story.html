@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LevelUp Reads — Story</title>
+<style>
+    .logo{
+width:64px;
+height:64px;
+border-radius:12px;
+background:linear-gradient(135deg,var(--pink),var(--blue));
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+.logo img{
+width: 100%;
+height: 100%;
+object-fit: cover; 
+}
+:root{--blue:#4A90E2;--pink:#FF77B4;--muted:#666;--card:#ffffffcc;--maxW:980px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, Arial, sans-serif;background:linear-gradient(180deg,#f7fbff,#fff9ff);display:flex;justify-content:center;padding:28px 16px;min-height:100vh}
+.app{width:100%;max-width:var(--maxW)}
+.header{display:flex;align-items:center;gap:12px;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.08);margin-bottom:18px}
+.logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.title{font-size:20px;color:var(--blue);font-weight:800}
+.subtitle{font-size:13px;color:var(--muted)}
+.subtitle{font-size:13px;color:var(--muted)}
+.subtitle{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,0.08);margin-bottom:14px}
+.story-img{width:100%;height: 500px;border-radius:200px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.question{font-weight:800;margin-top:12px;text-align:left}
+.input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--blue);margin-top:10px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.small{color:var(--muted);font-size:13px}
+
+/* falling books */
+.falling-book{position:fixed;top:-40px;font-size:20px;animation:fall linear infinite;z-index:-1;opacity:0.9;pointer-events:none}
+@keyframes fall{from{transform:translateY(-100px)}to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">
+<div class="logo">
+<img src="image/logoo.PNG" alt="Logo">
+</div>
+<div class="logo">
+<img src="image/PHOTO-2025-09-30-20-40-28.jpg" alt="Logo">
+</div>
+<div>
+<div class="title">LevelUp Reads</div>
+<div class="subtitle">Children Reading Assessment Platform</div>
+<div class="subtitle">إعداد وتنفيذ :أأصيلة العمري  </div>
+<div class="subtitle">مديرة المدرسة :منيرة الرحبية </div>
+</div>
+<div style="margin-left:auto;text-align:right;font-weight:700">Student: <span id="studentName">-</span></div>
+</div>
+
+<div class="card">
+<h3 id="storyHeading">Level 1 — Story 1</h3>
+<div class="story-img" id="storyImage"></div>
+<p id="storyText"></p>
+
+<div class="question">Question:</div>
+<div id="storyQuestion" class="small"></div>
+<input id="answerField" class="input" placeholder="Type your answer here">
+
+<div class="row">
+<button id="submitBtn" class="btn btn-primary">Submit Answer</button>
+<button id="backBtn" class="btn">Back to Levels</button>
+</div>
+</div>
+</div>
+<audio id="clickSound" src="sound/switch-button.mp3" preload="auto"></audio>
+<script>
+const STORIES = [
+
+/* ======================= Level 1 ======================= */
+[
+{
+title: "The Foolish Donkey",
+img: "image/Donkey.webp",
+text:
+"A man carried salt on his donkey every day.\n\n" +
+"One day, the donkey dropped the salt in the water. Some salt melted, and the bag became lighter. The donkey was happy.\n\n" +
+"The donkey wanted to do it every day. The man saw this and gave him a bag of cotton.\n\n" +
+"The donkey dropped it again, but it became heavy.\n\n" +
+"The donkey learned his lesson and stopped. The man was happy.",
+question: "What lesson did the donkey learn?"
+},
+
+{
+title: "The Four Smart Students",
+img: "image/IMG_4750.jpeg",
+text:
+"Four students went to the park at night. They stayed up late and did not study for the exam.\n\n" +
+"The next day, they told the dean they were busy.\n\n" +
+"The dean gave them another exam in three days.\n\n" +
+"They studied well and passed the exam.",
+question: "Why did the students pass the exam?"
+},
+
+{
+title: "The Close Friend",
+img: "image/frind.webp",
+text:
+"Two friends walked in the desert. One slapped the other.\n\n" +
+"The hurt friend wrote in the sand: 'Today my friend hurt me.'\n\n" +
+"Later, the same friend saved him from quicksand.\n\n" +
+"He wrote on a rock: 'Today my friend saved my life.'\n\n" +
+"He said that bad things should be written on sand so they can be erased, and good things on stone so they stay forever.",
+question: "Why did the friend write on sand first and then on a rock?"
+}
+],
+
+
+/* ======================= Level 2 ======================= */
+[
+{
+title: "The Rabbit and the Turtle",
+img: "image/rr.jpeg",
+text:
+"There was a very fast rabbit who lived in the forest. He always laughed at the slow turtle.\n\n" +
+"The turtle challenged the rabbit to a race.\n\n" +
+"The race began. The rabbit ran very fast, but he stopped to rest under a tree.\n\n" +
+"The turtle walked slowly but steadily.\n\n" +
+"When the rabbit woke up, the turtle had already reached the finish line.\n\n" +
+"The rabbit learned that steady effort is better than arrogance.",
+question: "Why did the turtle win the race?"
+},
+
+{
+title: "Ali and the Little Cat",
+img: "image/cat.jpeg",
+text:
+"A boy named Ali loved animals very much.\n\n" +
+"One day, he found a small hungry cat.\n\n" +
+"Ali gave it milk and food. The cat followed him everywhere.\n\n" +
+"Ali played with it and took care of it every day.\n\n" +
+"After some time, the cat became strong and happy.\n\n" +
+"Ali learned that kindness creates lasting friendships.",
+question: "What did Ali do to make the cat happy?"
+},
+
+{
+title: "The Princess and the Little Flower",
+img: "image/flowr.jpeg",
+text:
+"A princess loved nature and flowers very much.\n\n" +
+"One day, she found a small wilted flower.\n\n" +
+"She watered it every day and cared for it.\n\n" +
+"The flower slowly grew and became beautiful.\n\n" +
+"The princess learned that love makes things grow.",
+question: "What happened to the flower after the princess took care of it?"
+}
+],
+
+
+/* ======================= Level 3 ======================= */
+[
+{
+title: "Max the Brave Kitten",
+img: "image/IMG_4754.jpeg",
+text: `Max was a small, gray kitten who loved exploring his garden every day. He would run between the flowers, chase butterflies, and climb small trees. One sunny morning, Max noticed a tall tree he had never climbed before. Curious, he slowly walked toward it and began climbing.
+
+As he reached a high branch, he saw a bird sitting on another branch. Max wanted to play with it and jumped toward the bird. Suddenly, he slipped! Max meowed loudly, feeling scared because he could not climb down.
+
+Tom, Max’s owner, heard him. He ran into the garden and looked up. Carefully, Tom climbed the tree and lifted Max into his arms. Max purred loudly, feeling safe again. Tom hugged him and said, “Be careful, Max! Adventures are fun, but safety comes first.”
+
+From that day, Max continued exploring the garden, but he learned to be more careful and not climb too high alone. He still loved adventures but always stayed safe near Tom.`,
+question: "Why did Max get scared on the tree?"
+},
+{
+title: "Sara and the Magical Plant",
+img: "image/IMG_4753.jpeg",
+text: `Sara loved flowers and plants more than anything. She spent every day in her garden, watering plants and talking to them. One afternoon, she found a small, wilted plant near the garden gate. Its leaves were brown, and it looked very weak.
+
+Sara gently picked it up and brought it home. She prepared a small pot, added fresh soil, and planted the tiny plant. Every morning, she watered it carefully and gave it sunlight. She whispered encouraging words to the plant: “Grow strong, little friend. You can do it.”
+
+Days passed slowly. Sara watched the plant carefully. Some leaves began to turn green, and a small bud appeared. Weeks later, the plant grew tall and healthy, with beautiful flowers that smelled sweet. Sara felt proud and happy.
+
+She learned that patience and care can make even the weakest things grow strong and beautiful. From then on, she always paid attention to all her plants, helping them thrive with love and kindness.`,
+question: "What did Sara do every day to help the plant grow?"
+},
+{
+title: "Liam and the Lost Toy",
+img:"image/kk.jpeg",
+text: `Liam had a favorite red toy car that he took everywhere. One afternoon, he went to the park to play. He placed the toy car near a bench while he climbed the slide. When he came back, the car was gone!
+
+Liam searched behind the trees, under benches, and near the fountain, but he could not find it. He felt very sad and almost started crying. Then, his friend Lucy arrived. She saw Liam upset and asked, “What’s wrong?”
+
+Liam explained, and Lucy smiled, saying, “Don’t worry! We will find it together.” They walked carefully through the park, checking every corner. Finally, under a big bench, Liam saw his red toy car! He jumped with joy and hugged Lucy.
+
+From that day, Liam learned that friends can help in difficult moments, and he always shared his toys with Lucy. They played happily every afternoon, and Liam never forgot the kindness of a good friend.`,
+question: "Who helped Liam find his toy?"
+}
+],
+
+/* ======================= Level 4 ======================= */
+[
+{
+title: "The Secret Garden",
+img: "image/flowr.jpeg",
+text: `Lina lived in a small house with her grandmother. Behind the house, there was a garden. But this garden was special — the flowers only opened at night, and the leaves shone like tiny stars. Lina always wondered why it looked magical.
+
+One evening, her grandmother said, “You are old enough now, Lina. You may explore the garden tonight, but remember, always be kind to everything you see.” Lina waited until the moon was high. She stepped into the garden, and immediately, flowers opened, and glowing butterflies appeared.
+
+Suddenly, she heard a soft voice calling, “Help… please!” Lina followed the sound and found a tiny fairy trapped under a heavy branch. Lina lifted the branch carefully and helped the fairy stand. The fairy smiled and said, “This garden protects those who protect it. You are brave and kind, Lina.”
+
+The next morning, Lina found a small glowing seed on her pillow. Her grandmother explained it was a gift from the garden. Lina planted it, and within days, a silver flower grew — it only opened for her. She realized that kindness and courage bring magic into life, and she always cared for the garden from that day forward.`,
+question: "What gift did Lina receive from the garden?"
+},
+{
+title: "Adam and Loro, the Star Friend",
+img: "image/IMG_4752.jpeg",
+text: `Adam loved the night sky. Every evening, he went to the roof with his telescope to watch stars, planets, and the moon. One night, he saw a small silver light falling quickly toward the ground. Curious, he ran to a nearby field.
+
+There, in the grass, he found a tiny creature with big eyes and a round face. The creature said, “Hello, I am Loro. My spaceship is broken, and I need help.” Adam, though surprised, took tools from his father’s workshop and worked with Loro all night. They fixed the spaceship, tightened screws, and cleaned the wires.
+
+Before leaving, Loro gave Adam a small star-shaped pendant. “Whenever you feel lonely,” Loro said, “look at this. It will shine for you. And remember, the universe is full of friends you haven’t met yet.” Adam watched Loro fly into the sky. From that night, Adam felt closer to the stars and dreamed of exploring space.`,
+question: "Who was Loro, and what gift did Adam receive?"
+},
+{
+title: "Maya and the Magical Library",
+img: "image/IMG_4751.jpeg",
+text: `Maya loved books and visited the library every week. One day, she discovered a hidden door in the oldest section marked: “For Curious Hearts Only.” She gently pushed the door open and entered a small room filled with hundreds-of-years-old books.
+
+In the center was a giant book with golden pages. When Maya touched it, the pages moved like little movies — dragons flew, castles walked, oceans of clouds appeared. Suddenly, a voice whispered, “Choose a story, and you may enter it.”
+
+Maya touched a page showing a forest with talking animals. In a moment, she was inside! A rabbit with glasses welcomed her and said, “We waited for someone brave enough to enter.” Maya spent hours solving riddles, helping animals find a missing treasure chest, and exploring magical places.
+
+When she finished, she returned to the library. The hidden room disappeared, appearing only to readers with true curiosity. Maya realized that curiosity and courage open doors to amazing adventures.`,
+question: "What happened when Maya touched the magical book?"
+}
+]
+];
+
+
+
+/* click sound and falling books */
+document.addEventListener('click',(e)=>{ if(e.target.tagName==='BUTTON'||e.target.closest('button')){ const s=document.getElementById('clickSound'); if(s){ s.currentTime=0; s.play().catch(()=>{}); } }});
+const bookEmojis=['📕','📙','📘','📗','📚']; function createFallingBook(){ const d=document.createElement('div'); d.className='falling-book'; d.textContent=bookEmojis[Math.floor(Math.random()*bookEmojis.length)]; d.style.left=Math.random()*100+'vw'; d.style.animationDuration=(4+Math.random()*5)+'s'; d.style.fontSize=(12+Math.random()*16)+'px'; document.body.appendChild(d); setTimeout(()=>d.remove(),11000);} setInterval(createFallingBook,450);
+fetch('story.js')
+     .then(res => res.json())
+     .then(data => {
+        localStorage.setItem("stories", JSON.stringify(DATA));
+        localStorage.setItem("currentLevel", 1);
+        localStorage.setItem("currentStoryIndex", 0);
+     });
+function qs(param){ const u = new URLSearchParams(window.location.search); return u.get(param); }
+const lvl = parseInt(qs('level')) || 1;
+const st = parseInt(qs('story')) || 1;
+const sdata = STORIES[lvl-1][st-1];
+
+document.getElementById('storyHeading').textContent = `Level ${lvl} — ${sdata.title}`;
+document.getElementById('storyText').textContent = sdata.text;
+document.getElementById('storyQuestion').textContent = sdata.question;
+document.getElementById('studentName').textContent = (JSON.parse(localStorage.getItem('lastStudent')||'{}').name) || '-';
+const imgWrap = document.getElementById('storyImage');
+const img = document.createElement('img'); img.src = sdata.img; img.alt = sdata.title; imgWrap.appendChild(img);
+
+/* submit answer: any non-empty answer = +1 point and progress logic */
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+const ans = document.getElementById('answerField').value.trim();
+if(!ans){ alert('Please type an answer'); return; }
+const students = JSON.parse(localStorage.getItem('students')||'[]');
+const last = JSON.parse(localStorage.getItem('lastStudent')||'null');
+if(last){
+last.points = (last.points||0)+1;
+// advance story
+if(last.story < STORIES[0].length){ last.story++; }
+else { // finished level
+last.unlockedLevel = Math.min(STORIES.length, last.level+1);
+if(last.level < STORIES.length){ last.level++; last.story = 1; }
+else { // finished everything -> go certificate
+// save and go certificate
+const idx = students.findIndex(s=> s.name === last.name);
+if(idx>=0) students[idx]=last; else students.push(last);
+localStorage.setItem('students', JSON.stringify(students));
+localStorage.setItem('lastStudent', JSON.stringify(last));
+alert('Congratulations! All levels completed.');
+window.location.href = 'certificate.html';
+return;
+}
+}
+// save and continue to next story
+const idx = students.findIndex(s=> s.name === last.name);
+if(idx>=0) students[idx]=last; else students.push(last);
+localStorage.setItem('students', JSON.stringify(students));
+localStorage.setItem('lastStudent', JSON.stringify(last));
+alert('Good job! +1 point');
+// navigate to next story
+window.location.href = `story.html?level=${last.level}&story=${last.story}`;
+} else {
+alert('Student not found.');
+window.location.href = 'index.html';
+}
+});
+
+document.getElementById('backBtn').addEventListener('click', ()=> window.location.href = 'levels.html');
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
